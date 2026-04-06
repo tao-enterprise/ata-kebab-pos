@@ -1412,4 +1412,5 @@ if __name__ == "__main__":
     print(f"ESC/POS  : {'available' if ESCPOS_AVAILABLE else 'unavailable'}")
     print(f"POS URL  : http://localhost:5000/pos")
     print("=" * 60)
-    serve(app, host="0.0.0.0", port=5000, threads=8)
+    port = int(os.environ.get("PORT", 5000))
+    serve(app, host="0.0.0.0", port=port, threads=8)
