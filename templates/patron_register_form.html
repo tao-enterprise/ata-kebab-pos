@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidden Note · Registration</title>
+    <link rel="stylesheet" href="/static/patron_style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-green: {{ theme.primaryColor }};
+            --background: {{ theme.backgroundColor }};
+        }
+        {% if theme.backgroundImage and theme.backgroundImage != 'none' %}
+        body {
+            background-image: url('{{ theme.backgroundImage }}');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        {% endif %}
+
+        /* Page-specific overrides */
+        .reg-header {
+            text-align: center;
+            padding: 3.5rem 0 0;
+        }
+        .reg-wordmark {
+            font-family: var(--font-display);
+            font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+            font-weight: 300;
+            letter-spacing: 0.50em;
+            color: var(--cream);
+            text-transform: uppercase;
+            text-indent: 0.50em;
+            display: block;
+        }
+        .reg-wordmark-cn {
+            display: block;
+            font-family: var(--font-cn);
+            font-size: 0.58rem;
+            font-weight: 300;
+            letter-spacing: 0.55em;
+            color: var(--cream-3);
+            margin-top: 0.5rem;
+            text-indent: 0.55em;
+        }
+        .reg-seal {
+            display: none !important;
+        }
+        .form-card {
+            margin-top: 2.5rem;
+        }
+        .form-card h2 {
+            font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+            margin-bottom: 0.4rem;
+        }
+        .form-card > p {
+            color: var(--cream-3);
+            font-size: 0.86rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            line-height: 1.65;
+        }
+
+        /* Select fix now handled globally in patron_style.css.
+           Wrapper class adds the custom chevron arrow. */
+        .select-wrap { margin-bottom: 0.9rem; }
+    </style>
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#090E0B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Hidden Note">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+</head>
+<body>
+    <div class="container">
+
+        <header class="reg-header">
+            <span class="reg-wordmark">Hidden Note</span>
+            <span class="reg-wordmark-cn">隐韵茶社</span>
+            <div class="reg-seal"></div>
+        </header>
+
+        <div class="form-card">
+            <h2>Community Registration</h2>
+            <p>Become a community share-holder. Complete your profile to join our conscious circle.</p>
+
+            <form id="detailed-registration-form" class="detailed-form">
+
+                <fieldset>
+                    <legend>Introduction Rewards</legend>
+                    <label for="reg-referrer">Introduced by — Friend's Member Code</label>
+                    <input type="text" id="reg-referrer" placeholder="e.g. HN-XXXXXX">
+                    <p class="request-info-text">Enter a member's code to reward them for bringing you home.</p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Required Information</legend>
+
+                    <label for="reg-fname">First Name *</label>
+                    <input type="text" id="reg-fname" required>
+
+                    <label for="reg-lname">Last Name *</label>
+                    <input type="text" id="reg-lname" required>
+
+                    <label for="reg-phone">Phone Number *</label>
+                    <input type="tel" id="reg-phone" placeholder="e.g. 0812345678" required>
+
+                    <label for="reg-email">Email *</label>
+                    <input type="email" id="reg-email" placeholder="e.g. you@example.com" required>
+
+                    <label for="reg-dob">Date of Birth *</label>
+                    <input type="date" id="reg-dob" required>
+
+                    <label for="reg-origin">Place of Origin *</label>
+                    <div class="select-wrap">
+                        <select id="reg-origin" required>
+                            <option value="">— Select your country —</option>
+                        </select>
+                    </div>
+
+                    <label for="reg-occupation">Occupation *</label>
+                    <div class="select-wrap">
+                        <select id="reg-occupation" required>
+                            <option value="">— Select your occupation —</option>
+                        </select>
+                    </div>
+
+                    <label>What music genres do you enjoy? <span style="color:var(--cream-3);font-size:0.78em;letter-spacing:0;">(up to 3)</span></label>
+                    <div class="checkbox-group" id="music-genres">
+                        <span><input type="checkbox" value="Jazz"> Jazz</span>
+                        <span><input type="checkbox" value="Hip Hop"> Hip Hop</span>
+                        <span><input type="checkbox" value="Electronic"> Electronic</span>
+                        <span><input type="checkbox" value="Rock"> Rock</span>
+                        <span><input type="checkbox" value="Folk"> Folk / Acoustic</span>
+                        <span><input type="checkbox" value="R&B"> R&amp;B / Soul</span>
+                        <span><input type="checkbox" value="Classical"> Classical</span>
+                        <span><input type="checkbox" value="World"> World Music</span>
+                    </div>
+
+                    <label>Do you meditate? *</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="meditates" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="meditates" value="No"> No</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Optional Information</legend>
+
+                    <label for="reg-interests">Workouts / Sports / Hobbies</label>
+                    <input type="text" id="reg-interests" placeholder="e.g. Badminton, Yoga, Painting">
+
+                    <label for="reg-religion">Religion / Spiritual Beliefs</label>
+                    <input type="text" id="reg-religion" placeholder="e.g. Buddhist, Spiritual, etc.">
+
+                    <label for="reg-pronouns">Pronouns</label>
+                    <div class="select-wrap">
+                        <select id="reg-pronouns">
+                            <option value="">Prefer not to say</option>
+                            <option value="She/Her">She / Her</option>
+                            <option value="He/Him">He / Him</option>
+                            <option value="They/Them">They / Them</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Communications &amp; Consent</legend>
+                    <p style="font-size:0.82rem;color:var(--cream-3);line-height:1.7;margin-bottom:1.2rem;text-transform:none;letter-spacing:0;font-weight:300;">
+                        I accept to receive special invitations, benefits, and marketing messages through:
+                    </p>
+                    <div class="consent-channels">
+                        <label class="consent-check">
+                            <input type="checkbox" id="consent-email" name="consent_channels" value="email">
+                            <span>Email</span>
+                        </label>
+                        <label class="consent-check">
+                            <input type="checkbox" id="consent-sms" name="consent_channels" value="sms">
+                            <span>SMS</span>
+                        </label>
+                        <label class="consent-check">
+                            <input type="checkbox" id="consent-whatsapp" name="consent_channels" value="whatsapp">
+                            <span>WhatsApp</span>
+                        </label>
+                        <label class="consent-check">
+                            <input type="checkbox" id="consent-phone" name="consent_channels" value="phone">
+                            <span>Phone</span>
+                        </label>
+                    </div>
+                    <label class="consent-check consent-terms">
+                        <input type="checkbox" id="consent-terms" required>
+                        <span>I accept the Hidden Note <a href="#" style="color:var(--sage);text-decoration:underline;text-underline-offset:3px;">Terms &amp; Conditions</a> *</span>
+                    </label>
+                </fieldset>
+
+                <button type="submit" style="width:100%;margin-top:0.5rem;">Submit Application</button>
+                <p id="reg-status-message" class="status"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/i18n.js"></script>
+    <script src="/static/patron.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/static/sw.js')
+                    .then(r => console.log('[SW] Registered:', r.scope))
+                    .catch(e => console.warn('[SW] Registration failed:', e));
+            });
+        }
+    </script>
+</body>
+</html>

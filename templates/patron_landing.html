@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Hidden Note · 隐韵茶社</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#090E0B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Hidden Note">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+    <style>
+        @font-face {
+            font-family: 'YuWei';
+            src: url('/static/yuwei.ttf') format('truetype');
+            font-weight: 400; font-style: normal; font-display: swap;
+        }
+
+        /* ── DESIGN TOKENS ────────────────────────────────────────────────── */
+        :root {
+            --void:    #090E0B;
+            --void-1:  #0D1610;
+            --sage:    #7EC8A4;
+            --gold:    #C9A35A;
+            --cream:   #F0EAE0;
+            --cream-2: rgba(240,234,224,0.72);
+            --cream-3: rgba(240,234,224,0.38);
+            --glass-1: rgba(255,255,255,0.055);
+            --glass-2: rgba(255,255,255,0.085);
+            --glass-rim: rgba(255,255,255,0.08);
+            --ease:    cubic-bezier(0.16, 1, 0.3, 1);
+            --font-display: 'Cormorant Garamond', 'Noto Serif SC', serif;
+            --font-body:    'DM Sans', system-ui, sans-serif;
+            --font-cn:      'Noto Serif SC', serif;
+            --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-pill: 100px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { overflow-x: hidden; }
+        body {
+            background: var(--void);
+            color: var(--cream);
+            font-family: var(--font-body);
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        button { cursor: pointer; border: none; background: none; font-family: inherit; -webkit-tap-highlight-color: transparent; }
+        a      { color: inherit; text-decoration: none; }
+        input, textarea { font-family: inherit; -webkit-appearance: none; }
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+        /* ── HERO ─────────────────────────────────────────────────────────── */
+        .hn-hero {
+            position: relative;
+            z-index: 1;
+            /* Reduced from 100svh — shows content below, encouraging scroll */
+            height: clamp(420px, 62svh, 680px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Atmospheric background blobs */
+        .hn-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: var(--void);
+        }
+        .hn-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            pointer-events: none;
+        }
+        .hn-blob-1 {
+            width: 55vw; height: 55vw;
+            background: radial-gradient(circle, rgba(35,75,50,0.60) 0%, transparent 65%);
+            top: -15%; left: -10%;
+            animation: blobDrift 42s ease-in-out infinite alternate;
+        }
+        .hn-blob-2 {
+            width: 40vw; height: 40vw;
+            background: radial-gradient(circle, rgba(201,163,90,0.14) 0%, transparent 65%);
+            top: 35%; right: -8%;
+            animation: blobDrift 55s ease-in-out infinite alternate-reverse;
+        }
+        .hn-blob-3 {
+            width: 30vw; height: 30vw;
+            background: radial-gradient(circle, rgba(126,200,164,0.10) 0%, transparent 65%);
+            bottom: 5%; left: 30%;
+            animation: blobDrift 38s ease-in-out infinite alternate;
+        }
+        @keyframes blobDrift {
+            from { transform: translate(0, 0) scale(1); }
+            to   { transform: translate(3%, 4%) scale(1.05); }
+        }
+
+        /* Grain overlay */
+        .hn-grain {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+            opacity: 0.028;
+            pointer-events: none;
+        }
+
+        /* ── WORDMARK ─────────────────────────────────────────────────────── */
+        .hn-wordmark {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            opacity: 0;
+            animation: wordmark-in 1.8s var(--ease) 0.3s forwards;
+        }
+        @keyframes wordmark-in {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hn-hanzi {
+            font-family: 'YuWei', 'Noto Serif SC', serif;
+            /* Sized to match mobile screenshot proportions */
+            font-size: clamp(3.5rem, 12vw, 7rem);
+            color: rgba(240,234,224,0.90);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            display: block;
+        }
+
+        .hn-english {
+            font-family: var(--font-display);
+            /* Larger, bolder tracking to match screenshot */
+            font-size: clamp(0.85rem, 2.4vw, 1.1rem);
+            font-weight: 400;
+            letter-spacing: 0.45em;
+            text-transform: uppercase;
+            color: rgba(240,234,224,0.70);
+            display: block;
+            margin-top: 0.5em;
+            text-indent: 0.45em;
+        }
+
+        /* Seal & tea subtitle removed globally */
+        .hn-seal,
+        .hn-tea-subtitle { display: none !important; }
+
+        /* ── TOP NAV BAR ─────────────────────────────────────────────────── */
+        .hn-topbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 950; /* raised above hero stacking context */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: env(safe-area-inset-top, 0) 0 0;
+            background: transparent;
+        }
+        .hn-topbar-inner {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 1.4rem;
+        }
+
+        .hn-burger {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 38px; height: 38px;
+            padding: 6px 5px;
+        }
+        .hn-burger span {
+            display: block;
+            height: 1px;
+            background: rgba(240,234,224,0.75);
+            border-radius: 1px;
+            transition: transform 0.32s var(--ease), opacity 0.2s;
+        }
+        .hn-burger:hover span { background: var(--cream); }
+        .hn-burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        .hn-burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hn-burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+        .hn-topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .hn-login-link {
+            font-family: var(--font-body);
+            font-size: 0.64rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--cream-3);
+            transition: color 0.2s;
+        }
+        .hn-login-link:hover { color: var(--cream); }
+
+        .hn-lang-btn {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(240,234,224,0.2);
+            background: rgba(240,234,224,0.06);
+            font-family: var(--font-body);
+            font-size: 0.60rem;
+            letter-spacing: 0.06em;
+            color: var(--cream-3);
+            text-transform: uppercase;
+            transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .hn-lang-btn:hover {
+            background: rgba(240,234,224,0.12);
+            border-color: rgba(240,234,224,0.4);
+            color: var(--cream);
+        }
+
+        /* ── MENU CTA ─────────────────────────────────────────────────────── */
+        .hn-menu-cta {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            opacity: 0;
+            animation: wordmark-in 1.4s var(--ease) 1.0s forwards;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-bottom: 2rem;
+        }
+        .hn-menu-cta-block {
+            /* transparent — no background */
+            background: transparent;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hn-menu-btn {
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: rgba(240,234,224,0.70);
+            padding: 0.85rem 3rem;
+            border: 1px solid rgba(240,234,224,0.28);
+            border-radius: 0;
+            background: transparent;
+            transition: all 0.28s;
+            white-space: nowrap;
+            cursor: pointer;
+            font-weight: 300;
+        }
+        .hn-menu-btn:hover {
+            color: var(--cream);
+            border-color: rgba(240,234,224,0.55);
+            background: rgba(240,234,224,0.04);
+        }
+
+        /* ── SCROLL HINT ──────────────────────────────────────────────────── */
+        .hn-scroll-hint {
+            position: absolute;
+            bottom: 1.8rem;
+            right: 1.8rem;
+            z-index: 20;
+            opacity: 0;
+            animation: fade-in-hint 1s ease 2.5s forwards;
+        }
+        @keyframes fade-in-hint { to { opacity: 1; } }
+        .hn-scroll-hint svg { animation: scroll-bob 2.2s ease-in-out infinite; }
+        @keyframes scroll-bob {
+            0%, 100% { transform: translateY(0); opacity: 0.3; }
+            50%       { transform: translateY(6px); opacity: 0.7; }
+        }
+
+        /* ── BELOW HERO ───────────────────────────────────────────────────── */
+        .hn-below {
+            background: var(--void-1);
+            padding: 5rem 1.5rem 6rem;
+            border-top: 1px solid var(--glass-rim);
+            position: relative;
+        }
+        .hn-below-inner {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .hn-section-label {
+            font-family: var(--font-body);
+            font-size: 0.58rem;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+        .hn-event-item {
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--glass-rim);
+        }
+        .hn-event-item:last-child { border-bottom: none; }
+        .hn-event-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--cream);
+            margin-bottom: 4px;
+        }
+        .hn-event-date {
+            font-family: var(--font-body);
+            font-size: 0.70rem;
+            letter-spacing: 0.06em;
+            color: var(--cream-3);
+            font-weight: 300;
+        }
+
+        /* ── EVENTS JOIN NUDGE ────────────────────────────────────────────── */
+        .hn-events-join-nudge {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-top: 1.6rem;
+            padding: 1rem 1.2rem;
+            background: rgba(126,200,164,0.06);
+            border: 1px solid rgba(126,200,164,0.18);
+            border-radius: var(--r-md);
+        }
+        .hn-events-join-icon {
+            font-size: 1rem;
+            color: var(--sage);
+            flex-shrink: 0;
+        }
+        .hn-events-join-label {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--cream);
+            margin-bottom: 2px;
+        }
+        .hn-events-join-sub {
+            font-family: var(--font-body);
+            font-size: 0.70rem;
+            color: var(--cream-3);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+        .hn-events-join-btn {
+            margin-left: auto;
+            flex-shrink: 0;
+            font-family: var(--font-body);
+            font-size: 0.58rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--sage);
+            border: 1px solid rgba(126,200,164,0.35);
+            border-radius: var(--r-pill);
+            padding: 0.5rem 1.2rem;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+        .hn-events-join-btn:hover {
+            background: rgba(126,200,164,0.10);
+            border-color: rgba(126,200,164,0.55);
+            color: var(--cream);
+        }
+        .hn-drawer-overlay {
+            position: fixed; inset: 0; z-index: 960;
+            background: rgba(0,0,0,0);
+            pointer-events: none;
+            transition: background 0.38s var(--ease);
+        }
+        .hn-drawer-overlay.open {
+            background: rgba(0,0,0,0.55);
+            pointer-events: all;
+        }
+        .hn-drawer {
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            width: min(300px, 85vw);
+            z-index: 970;
+            background: #0D1610;
+            border-right: 1px solid var(--glass-rim);
+            transform: translateX(-100%);
+            transition: transform 0.42s var(--ease);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .hn-drawer.open { transform: translateX(0); }
+
+        /* Chinese calligraphy watermark */
+        .hn-drawer-watermark {
+            position: absolute;
+            right: -1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'YuWei', 'Noto Serif SC', serif;
+            font-size: clamp(8rem, 32vw, 14rem);
+            color: rgba(155,32,32,0.07);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .hn-drawer-head {
+            position: relative;
+            padding: calc(env(safe-area-inset-top, 0px) + 1.2rem) 1.4rem 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--glass-rim);
+        }
+        .hn-drawer-close {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 38px; height: 38px;
+            padding: 6px 5px;
+        }
+        .hn-drawer-close span {
+            display: block;
+            height: 1px;
+            background: var(--cream-3);
+            border-radius: 1px;
+        }
+        .hn-drawer-close span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        .hn-drawer-close span:nth-child(2) { display: none; }
+        .hn-drawer-close span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+        .hn-drawer-lang { display: flex; gap: 6px; }
+        .hn-drawer-lang button {
+            font-family: var(--font-body);
+            font-size: 0.58rem;
+            letter-spacing: 0.12em;
+            color: var(--cream-3);
+            padding: 4px 8px;
+            border: 1px solid transparent;
+            border-radius: var(--r-pill);
+            text-transform: uppercase;
+            transition: all 0.15s;
+        }
+        .hn-drawer-lang button.active,
+        .hn-drawer-lang button:hover {
+            border-color: var(--glass-rim);
+            color: var(--cream);
+        }
+
+        .hn-drawer-nav {
+            position: relative; z-index: 2;
+            padding: 3rem 1.8rem 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .hn-drawer-link {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 5.5vw, 2rem);
+            font-weight: 300;
+            color: var(--cream-2);
+            letter-spacing: 0.04em;
+            padding: 0.7rem 0;
+            text-decoration: none;
+            display: block;
+            transition: color 0.2s, transform 0.2s;
+            border-bottom: 1px solid var(--glass-rim);
+            background: none;
+            text-align: left;
+            width: 100%;
+        }
+        .hn-drawer-link:last-child { border-bottom: none; }
+        .hn-drawer-link:hover {
+            color: var(--cream);
+            transform: translateX(6px);
+        }
+
+        /* Drawer panels */
+        .hn-drawer-panel {
+            position: absolute; inset: 0;
+            background: #0D1610;
+            z-index: 10;
+            transform: translateX(100%);
+            transition: transform 0.36s var(--ease);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .hn-drawer-panel.open { transform: translateX(0); }
+
+        .hn-panel-head {
+            padding: calc(env(safe-area-inset-top, 0px) + 1rem) 1.4rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid var(--glass-rim);
+        }
+        .hn-panel-back {
+            font-family: var(--font-body);
+            font-size: 0.64rem;
+            letter-spacing: 0.12em;
+            color: var(--cream-3);
+            padding: 6px 0;
+            display: flex; align-items: center; gap: 5px;
+            text-transform: uppercase;
+            transition: color 0.15s;
+        }
+        .hn-panel-back:hover { color: var(--cream); }
+        .hn-panel-title {
+            font-family: var(--font-body);
+            font-size: 0.62rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--cream-3);
+        }
+        .hn-panel-body {
+            padding: 2rem 1.8rem;
+            flex: 1;
+        }
+        .hn-panel-body h2 {
+            font-family: var(--font-display);
+            font-size: 1.7rem;
+            font-weight: 300;
+            color: var(--cream);
+            margin-bottom: 1.2rem;
+        }
+        .hn-panel-body p {
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            color: var(--cream-2);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+        .hn-panel-body address {
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            color: var(--cream-2);
+            line-height: 1.9;
+            font-style: normal;
+            font-weight: 300;
+        }
+        .hn-panel-body address a {
+            color: var(--sage);
+            text-decoration: none;
+        }
+
+        /* Concierge form */
+        .hn-concierge-form { display: flex; flex-direction: column; gap: 0.9rem; }
+        .hn-concierge-form input,
+        .hn-concierge-form textarea {
+            background: var(--glass-1);
+            border: 1px solid var(--glass-rim);
+            border-radius: var(--r-md);
+            padding: 12px 16px;
+            color: var(--cream);
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 300;
+            outline: none;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+        }
+        .hn-concierge-form input:focus,
+        .hn-concierge-form textarea:focus { border-color: rgba(126,200,164,0.35); }
+        .hn-concierge-form input::placeholder,
+        .hn-concierge-form textarea::placeholder { color: rgba(240,234,224,0.22); font-style: italic; }
+        .hn-concierge-form textarea { min-height: 100px; resize: vertical; }
+        .hn-concierge-submit {
+            font-family: var(--font-body);
+            font-size: 0.64rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--sage);
+            background: rgba(126,200,164,0.10);
+            border: 1px solid rgba(126,200,164,0.25);
+            border-radius: var(--r-pill);
+            padding: 13px 28px;
+            cursor: pointer;
+            transition: all 0.22s;
+            font-weight: 400;
+        }
+        .hn-concierge-submit:hover {
+            background: rgba(126,200,164,0.18);
+            border-color: rgba(126,200,164,0.40);
+            transform: translateY(-1px);
+        }
+        #concierge-status {
+            font-size: 0.78rem;
+            color: var(--cream-3);
+            text-align: center;
+            min-height: 1em;
+        }
+
+        /* ── LOGIN MODAL ──────────────────────────────────────────────────── */
+        .hn-modal-overlay {
+            position: fixed; inset: 0; z-index: 1000;
+            background: rgba(0,0,0,0);
+            pointer-events: none;
+            transition: background 0.3s;
+            display: flex;
+            align-items: flex-end;
+        }
+        .hn-modal-overlay.open {
+            background: rgba(0,0,0,0.6);
+            pointer-events: all;
+        }
+        @media (min-width: 600px) {
+            .hn-modal-overlay { align-items: center; justify-content: center; }
+        }
+        .hn-modal {
+            background: #0D1610;
+            border: 1px solid var(--glass-rim);
+            border-bottom: none;
+            border-radius: var(--r-lg) var(--r-lg) 0 0;
+            padding: 2rem 1.8rem 2.5rem;
+            width: 100%;
+            max-width: 440px;
+            position: relative;
+            transform: translateY(100%);
+            transition: transform 0.42s var(--ease);
+            max-height: 90svh;
+            overflow-y: auto;
+        }
+        @media (min-width: 600px) {
+            .hn-modal {
+                border: 1px solid var(--glass-rim);
+                border-radius: var(--r-xl);
+                transform: translateY(20px) scale(0.97);
+                opacity: 0;
+                transition: transform 0.38s var(--ease), opacity 0.3s;
+            }
+        }
+        .hn-modal-overlay.open .hn-modal {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        .hn-modal-close {
+            position: absolute; top: 1.2rem; right: 1.4rem;
+            font-size: 0.9rem;
+            color: var(--cream-3);
+            transition: color 0.15s;
+            line-height: 1;
+        }
+        .hn-modal-close:hover { color: var(--cream); }
+
+        .hn-modal-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 1.8rem;
+            background: var(--glass-1);
+            border: 1px solid var(--glass-rim);
+            border-radius: var(--r-pill);
+            padding: 4px;
+        }
+        .hn-modal-tab {
+            flex: 1;
+            font-family: var(--font-body);
+            font-size: 0.66rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--cream-3);
+            padding: 9px 16px;
+            border-radius: var(--r-pill);
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+        .hn-modal-tab.active {
+            background: rgba(126,200,164,0.14);
+            color: var(--sage);
+            border: 1px solid rgba(126,200,164,0.22);
+        }
+
+        .hn-modal-pane { display: none; }
+        .hn-modal-pane.active { display: block; }
+
+        .hn-modal h2 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: var(--cream);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.04em;
+        }
+        .hn-modal p {
+            font-family: var(--font-body);
+            font-size: 0.84rem;
+            color: var(--cream-3);
+            line-height: 1.65;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+        .hn-field { margin-bottom: 0.9rem; }
+        .hn-field input {
+            width: 100%;
+            background: var(--glass-1);
+            border: 1px solid var(--glass-rim);
+            border-radius: var(--r-md);
+            padding: 13px 16px;
+            color: var(--cream);
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            font-weight: 300;
+            outline: none;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+        }
+        .hn-field input:focus { border-color: rgba(126,200,164,0.35); }
+        .hn-field input::placeholder { color: rgba(240,234,224,0.22); font-style: italic; }
+
+        .hn-modal-error {
+            font-size: 0.78rem;
+            color: #d07070;
+            min-height: 1.2em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hn-primary-btn {
+            width: 100%;
+            font-family: var(--font-body);
+            font-size: 0.66rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--sage);
+            background: rgba(126,200,164,0.12);
+            border: 1px solid rgba(126,200,164,0.26);
+            border-radius: var(--r-pill);
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.22s;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+        .hn-primary-btn:hover {
+            background: rgba(126,200,164,0.20);
+            border-color: rgba(126,200,164,0.40);
+            transform: translateY(-1px);
+        }
+
+        .hn-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .hn-divider::before,
+        .hn-divider::after { content: ''; flex: 1; height: 1px; background: var(--glass-rim); }
+        .hn-divider span {
+            font-family: var(--font-body);
+            font-size: 0.60rem;
+            letter-spacing: 0.14em;
+            color: var(--cream-3);
+            text-transform: uppercase;
+        }
+
+        .hn-qr-row { display: flex; gap: 0.7rem; }
+        .hn-secondary-btn {
+            flex: 1;
+            font-family: var(--font-body);
+            font-size: 0.62rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--cream-3);
+            background: var(--glass-1);
+            border: 1px solid var(--glass-rim);
+            border-radius: var(--r-pill);
+            padding: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+        .hn-secondary-btn:hover {
+            background: var(--glass-2);
+            color: var(--cream);
+        }
+
+        /* ── QR MODAL ─────────────────────────────────────────────────────── */
+        .hn-qr-modal {
+            position: fixed; inset: 0; z-index: 1100;
+            background: rgba(0,0,0,0.92);
+            display: none;
+            align-items: center; justify-content: center;
+            flex-direction: column;
+            gap: 1.2rem;
+            padding: 2rem;
+        }
+        .hn-qr-modal.open { display: flex; }
+        #patron-qr-video {
+            width: 100%; max-width: 300px;
+            border-radius: var(--r-md);
+            border: 1px solid var(--glass-rim);
+        }
+        .hn-qr-close {
+            font-family: var(--font-body);
+            font-size: 0.62rem;
+            letter-spacing: 0.20em;
+            text-transform: uppercase;
+            color: var(--cream-3);
+            padding: 0.6rem 1.8rem;
+            border: 1px solid rgba(240,234,224,0.18);
+            border-radius: var(--r-pill);
+            transition: all 0.2s;
+        }
+        .hn-qr-close:hover { color: var(--cream); border-color: rgba(240,234,224,0.4); }
+        #patron-qr-status {
+            color: var(--cream-3);
+            font-size: 0.76rem;
+            text-align: center;
+            font-family: var(--font-body);
+        }
+
+        /* ── MENU BOTTOM SHEET ────────────────────────────────────────────── */
+        .hn-menu-overlay {
+            position: fixed; inset: 0; z-index: 1200;
+            background: rgba(0,0,0,0);
+            pointer-events: none;
+            transition: background 0.35s var(--ease);
+        }
+        .hn-menu-overlay.open {
+            background: rgba(0,0,0,0.65);
+            pointer-events: all;
+        }
+        .hn-menu-sheet {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: #0D1610;
+            border: 1px solid var(--glass-rim);
+            border-bottom: none;
+            border-radius: var(--r-lg) var(--r-lg) 0 0;
+            max-height: 82svh;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(100%);
+            transition: transform 0.42s var(--ease);
+        }
+        .hn-menu-overlay.open .hn-menu-sheet {
+            transform: translateY(0);
+        }
+        /* Compact banner strip at top of sheet */
+        .hn-menu-banner {
+            position: relative;
+            height: 90px;
+            border-radius: var(--r-lg) var(--r-lg) 0 0;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .hn-menu-banner-bg {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(20,50,35,0.95) 0%, rgba(9,14,11,0.98) 100%);
+        }
+        .hn-menu-banner-content {
+            position: relative; z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.4rem;
+        }
+        .hn-menu-banner-text {}
+        .hn-menu-banner-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: var(--cream);
+            letter-spacing: 0.04em;
+            display: block;
+        }
+        .hn-menu-banner-sub {
+            font-family: var(--font-body);
+            font-size: 0.58rem;
+            letter-spacing: 0.20em;
+            text-transform: uppercase;
+            color: var(--sage);
+            display: block;
+            margin-top: 2px;
+        }
+        .hn-menu-sheet-close {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.06);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem;
+            color: rgba(240,234,224,0.45);
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .hn-menu-sheet-close:hover { color: var(--cream); border-color: rgba(255,255,255,0.3); }
+
+        /* Menu tabs inside sheet */
+        .hn-menu-tabs {
+            display: flex;
+            flex-shrink: 0;
+            border-bottom: 1px solid var(--glass-rim);
+        }
+        .hn-menu-tab {
+            flex: 1;
+            font-family: var(--font-body);
+            font-size: 0.60rem;
+            letter-spacing: 0.20em;
+            text-transform: uppercase;
+            color: var(--cream-3);
+            padding: 0.9rem 0.5rem;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+            background: none;
+            cursor: pointer;
+        }
+        .hn-menu-tab.active {
+            color: var(--sage);
+            border-bottom-color: var(--sage);
+        }
+        .hn-menu-body {
+            overflow-y: auto;
+            flex: 1;
+            padding-bottom: calc(env(safe-area-inset-bottom,0px) + 2rem);
+        }
+        .hn-menu-section { display: none; }
+        .hn-menu-section.active { display: block; }
+        .hn-menu-cat-label {
+            padding: 1.4rem 1.5rem 0.4rem;
+            font-family: var(--font-body);
+            font-size: 0.54rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--sage);
+            font-weight: 400;
+        }
+        .hn-menu-item {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding: 0.7rem 1.5rem;
+            border-bottom: 1px solid var(--glass-rim);
+            gap: 1rem;
+        }
+        .hn-menu-item:last-child { border-bottom: none; }
+        .hn-menu-item-left { flex: 1; min-width: 0; }
+        .hn-menu-item-name {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--cream);
+            line-height: 1.3;
+        }
+        .hn-menu-item-sub {
+            font-family: var(--font-body);
+            font-size: 0.68rem;
+            color: var(--cream-3);
+            margin-top: 2px;
+            font-weight: 300;
+        }
+        .hn-menu-item-price {
+            font-family: var(--font-body);
+            font-size: 0.80rem;
+            color: var(--gold);
+            white-space: nowrap;
+            flex-shrink: 0;
+            font-weight: 400;
+        }
+        .hn-menu-loading {
+            padding: 3rem 1.5rem;
+            text-align: center;
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            color: var(--cream-3);
+            font-style: italic;
+        }
+        .hn-menu-journey-note {
+            margin: 1.2rem 1.5rem 0;
+            padding: 1rem 1.2rem;
+            background: rgba(126,200,164,0.06);
+            border-left: 2px solid rgba(126,200,164,0.3);
+            border-radius: 0 var(--r-sm) var(--r-sm) 0;
+        }
+        .hn-menu-journey-note p {
+            font-family: var(--font-body);
+            font-size: 0.76rem;
+            color: rgba(240,234,224,0.55);
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        /* ── TEA WORLD SECTION (landing, pre-login) ──────────────────────── */
+        .hn-tea-world {
+            background: var(--void);
+            border-top: 1px solid var(--glass-rim);
+            padding: 5rem 1.5rem 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hn-tea-world::before {
+            content: '茶';
+            position: absolute;
+            right: -1rem;
+            bottom: -2rem;
+            font-family: 'YuWei', 'Noto Serif SC', serif;
+            font-size: clamp(12rem, 40vw, 22rem);
+            color: rgba(155,32,32,0.04);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+        .hn-tea-world-inner {
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        .hn-tea-world-eyebrow {
+            font-family: var(--font-body);
+            font-size: 0.56rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: #9B2020;
+            margin-bottom: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 400;
+        }
+        .hn-tea-world-eyebrow::before {
+            content: '';
+            display: block;
+            width: 20px; height: 1px;
+            background: #9B2020;
+            opacity: 0.6;
+        }
+        .hn-tea-world-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 6vw, 2.6rem);
+            font-weight: 300;
+            color: var(--cream);
+            line-height: 1.25;
+            letter-spacing: 0.03em;
+            margin-bottom: 1.5rem;
+        }
+        .hn-tea-world-title em {
+            font-style: italic;
+            color: rgba(240,234,224,0.6);
+        }
+        .hn-tea-world-body {
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            color: var(--cream-3);
+            line-height: 1.85;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+        }
+        .hn-tea-world-perks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+        .hn-perk {
+            background: var(--glass-1);
+            border: 1px solid var(--glass-rim);
+            border-radius: var(--r-md);
+            padding: 1rem 1.1rem;
+        }
+        .hn-perk-icon {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .hn-perk-label {
+            font-family: var(--font-body);
+            font-size: 0.68rem;
+            font-weight: 400;
+            color: var(--cream);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+        .hn-perk-sub {
+            font-family: var(--font-body);
+            font-size: 0.62rem;
+            color: var(--cream-3);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+        .hn-tea-world-cta {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .hn-join-btn {
+            font-family: var(--font-body);
+            font-size: 0.64rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--sage);
+            background: rgba(126,200,164,0.12);
+            border: 1px solid rgba(126,200,164,0.28);
+            border-radius: var(--r-pill);
+            padding: 13px 28px;
+            cursor: pointer;
+            transition: all 0.22s;
+            font-weight: 400;
+        }
+        .hn-join-btn:hover {
+            background: rgba(126,200,164,0.20);
+            border-color: rgba(126,200,164,0.45);
+            transform: translateY(-1px);
+        }
+        .hn-learn-btn {
+            font-family: var(--font-body);
+            font-size: 0.64rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--cream-3);
+            background: transparent;
+            border: 1px solid rgba(240,234,224,0.14);
+            border-radius: var(--r-pill);
+            padding: 13px 28px;
+            cursor: pointer;
+            transition: all 0.22s;
+            font-weight: 300;
+        }
+        .hn-learn-btn:hover {
+            color: var(--cream);
+            border-color: rgba(240,234,224,0.35);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── TOP NAV BAR ─────────────────────────────────────────────────────────── -->
+<header class="hn-topbar">
+    <div class="hn-topbar-inner">
+        <button class="hn-burger" id="hn-burger-btn" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="hn-topbar-right">
+            <button class="hn-login-link" id="hn-login-trigger">login / sign-up</button>
+            <button class="hn-lang-btn" id="hn-lang-btn">en</button>
+        </div>
+    </div>
+</header>
+
+<!-- ── HERO ───────────────────────────────────────────────────────────────── -->
+<section class="hn-hero">
+    <div class="hn-hero-bg">
+        <div class="hn-blob hn-blob-1"></div>
+        <div class="hn-blob hn-blob-2"></div>
+        <div class="hn-blob hn-blob-3"></div>
+        <div class="hn-grain"></div>
+    </div>
+
+    <div class="hn-wordmark">
+        <span class="hn-hanzi">隐韵</span>
+        <span class="hn-english">Hidden Note</span>
+    </div>
+
+    <div class="hn-menu-cta">
+        <div class="hn-menu-cta-block">
+            <button class="hn-menu-btn" id="hn-menu-open-btn">View Menu</button>
+        </div>
+    </div>
+
+    <!-- scroll hint removed — hero height reduced so below-fold content is visible -->
+</section>
+
+<!-- ── TEA WORLD — member recruitment section ─────────────────────────────── -->
+<section class="hn-tea-world" id="hn-tea-world">
+    <div class="hn-tea-world-inner">
+        <h2 class="hn-tea-world-title">茶 · A World<br><em>Within the Leaf</em></h2>
+        <p class="hn-tea-world-body">Hidden Note is a private circle of tea enthusiasts — a place where rare teas, quiet rituals, and intentional company converge. Members unlock a world of exclusive privileges, from early event access to personal rewards that grow with your journey.</p>
+        <div class="hn-tea-world-perks">
+            <div class="hn-perk">
+                <span class="hn-perk-icon">🍃</span>
+                <span class="hn-perk-label">Early Access</span>
+                <span class="hn-perk-sub">Priority seats at private tea ceremonies & events</span>
+            </div>
+            <div class="hn-perk">
+                <span class="hn-perk-icon">✦</span>
+                <span class="hn-perk-label">Dividends</span>
+                <span class="hn-perk-sub">Earn rewards on every visit, redeemable anytime</span>
+            </div>
+            <div class="hn-perk">
+                <span class="hn-perk-icon">◈</span>
+                <span class="hn-perk-label">Private Dining</span>
+                <span class="hn-perk-sub">Exclusive table reservations and curated menus</span>
+            </div>
+            <div class="hn-perk">
+                <span class="hn-perk-icon">⌘</span>
+                <span class="hn-perk-label">Community</span>
+                <span class="hn-perk-sub">A shared balance and space for your story</span>
+            </div>
+        </div>
+        <div class="hn-tea-world-cta">
+            <button class="hn-join-btn" id="hn-tea-join-btn">Join the Circle</button>
+            <button class="hn-learn-btn" id="hn-tea-learn-btn">Learn More</button>
+        </div>
+    </div>
+</section>
+
+<!-- ── UPCOMING EVENTS ────────────────────────────────────────────────────── -->
+<section class="hn-below">
+    <div class="hn-below-inner">
+        <div class="hn-section-label">Upcoming Events</div>
+        <div id="upcoming-events-preview">
+            <p style="color:rgba(240,234,224,0.28);font-size:0.84rem;font-style:italic;font-family:'DM Sans',sans-serif;">Loading…</p>
+        </div>
+        <!-- Join nudge — always visible to non-members -->
+        <div class="hn-events-join-nudge">
+            <span class="hn-events-join-icon">◈</span>
+            <div>
+                <div class="hn-events-join-label">Join us to unlock events!</div>
+                <div class="hn-events-join-sub">Members get priority access to private ceremonies &amp; gatherings.</div>
+            </div>
+            <button class="hn-events-join-btn" id="hn-events-join-btn">Join</button>
+        </div>
+    </div>
+</section>
+
+<!-- ── DRAWER OVERLAY ────────────────────────────────────────────────────── -->
+<div class="hn-drawer-overlay" id="hn-drawer-overlay"></div>
+
+<!-- ── DRAWER ────────────────────────────────────────────────────────────── -->
+<nav class="hn-drawer" id="hn-drawer" aria-label="Site navigation">
+    <div class="hn-drawer-watermark" aria-hidden="true">隐韵</div>
+
+    <div class="hn-drawer-head">
+        <button class="hn-drawer-close" id="hn-drawer-close" aria-label="Close menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="hn-drawer-lang" id="hn-drawer-lang">
+            <button data-lang="en" class="active">EN</button>
+            <button data-lang="th">TH</button>
+            <button data-lang="cn">中</button>
+        </div>
+    </div>
+
+    <div class="hn-drawer-nav">
+        <button class="hn-drawer-link" data-panel="about">about</button>
+        <button class="hn-drawer-link" data-panel="location">location</button>
+        <button class="hn-drawer-link" data-panel="concierge">concierge</button>
+    </div>
+
+    <!-- About panel -->
+    <div class="hn-drawer-panel" id="panel-about">
+        <div class="hn-panel-head">
+            <button class="hn-panel-back" data-close-panel>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M9 2.5L4.5 7L9 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back
+            </button>
+            <span class="hn-panel-title">About</span>
+        </div>
+        <div class="hn-panel-body">
+            <h2>A hidden place for tea.</h2>
+            <p>Hidden Note 隐韵茶社 is a private tea house rooted in the culture of gongfu cha — the art of preparing and appreciating tea with full presence and intention.</p>
+            <p>We curate rare teas from across China's great tea regions, pairing each with stories of terroir, craft, and the quiet rituals that connect drinkers across centuries.</p>
+        </div>
+    </div>
+
+    <!-- Location panel -->
+    <div class="hn-drawer-panel" id="panel-location">
+        <div class="hn-panel-head">
+            <button class="hn-panel-back" data-close-panel>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M9 2.5L4.5 7L9 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back
+            </button>
+            <span class="hn-panel-title">Location</span>
+        </div>
+        <div class="hn-panel-body">
+            <h2>Find us.</h2>
+            <address>
+                Hidden Note 隐韵茶社<br>
+                [Address line 1]<br>
+                Bangkok, Thailand<br><br>
+                <a href="tel:+66000000000">+66 00 000 0000</a><br>
+                <a href="/cdn-cgi/l/email-protection#4f272a2323200f27262b2b2a2121203b2a612c20"><span class="__cf_email__" data-cfemail="80e8e5ececefc0e8e9e4e4e5eeeeeff4e5aee3ef">[email&#160;protected]</span></a>
+            </address>
+        </div>
+    </div>
+
+    <!-- Concierge panel -->
+    <div class="hn-drawer-panel" id="panel-concierge">
+        <div class="hn-panel-head">
+            <button class="hn-panel-back" data-close-panel>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M9 2.5L4.5 7L9 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back
+            </button>
+            <span class="hn-panel-title">Concierge</span>
+        </div>
+        <div class="hn-panel-body">
+            <h2>Leave a message.</h2>
+            <p>Not yet a member? Send us a message and our team will be in touch.</p>
+            <div class="hn-concierge-form">
+                <input type="text" id="concierge-name" placeholder="Your name">
+                <input type="text" id="concierge-contact" placeholder="Email or phone">
+                <textarea id="concierge-msg" placeholder="Your message…"></textarea>
+                <button class="hn-concierge-submit" id="concierge-send-btn">Send Message</button>
+                <p id="concierge-status"></p>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ── LOGIN / SIGN-UP MODAL ─────────────────────────────────────────────── -->
+<div class="hn-modal-overlay" id="hn-login-modal">
+    <div class="hn-modal">
+        <button class="hn-modal-close" id="hn-modal-close">✕</button>
+        <div class="hn-modal-tabs">
+            <button class="hn-modal-tab active" data-pane="pane-login">Member Login</button>
+            <button class="hn-modal-tab" data-pane="pane-register">Join</button>
+        </div>
+
+        <!-- Login pane -->
+        <div class="hn-modal-pane active" id="pane-login">
+            <h2>Welcome back.</h2>
+            <p>Enter your Member Code to access your portal.</p>
+            <div class="hn-field">
+                <input type="text" id="member-code-login-input" placeholder="Member Code" autocomplete="off" autocapitalize="characters">
+            </div>
+            <div class="hn-field">
+                <input type="password" id="member-password-input" placeholder="Password">
+            </div>
+            <div class="hn-modal-error" id="login-error-msg"></div>
+            <button class="hn-primary-btn" id="login-button">View My Portal</button>
+            <div class="hn-divider"><span>or</span></div>
+            <div class="hn-qr-row">
+                <button class="hn-secondary-btn" id="scan-qr-login-button">Scan QR</button>
+                <button class="hn-secondary-btn" id="upload-qr-login-button">Upload QR</button>
+                <input type="file" id="qr-file-input" accept="image/*" style="display:none;">
+            </div>
+        </div>
+
+        <!-- Register pane -->
+        <div class="hn-modal-pane" id="pane-register">
+            <h2>Join the Circle.</h2>
+            <p>Register for exclusive access to events, private dining, and member-only experiences.</p>
+            <div class="hn-field">
+                <input type="text" id="patron-name-input" placeholder="Your first name">
+            </div>
+            <button class="hn-primary-btn" id="register-button">Begin Registration</button>
+            <p id="reg-status-message" style="font-size:0.72rem;color:rgba(240,234,224,0.35);margin-top:0.6rem;text-align:center;min-height:1rem;font-family:'DM Sans',sans-serif;"></p>
+        </div>
+    </div>
+</div>
+
+<!-- ── MENU BOTTOM SHEET ──────────────────────────────────────────────────── -->
+<div class="hn-menu-overlay" id="hn-menu-overlay">
+    <div class="hn-menu-sheet" id="hn-menu-sheet">
+        <!-- Compact banner -->
+        <div class="hn-menu-banner">
+            <div class="hn-menu-banner-bg"></div>
+            <div class="hn-menu-banner-content">
+                <div class="hn-menu-banner-text">
+                    <span class="hn-menu-banner-title">隐韵 Menu</span>
+                    <span class="hn-menu-banner-sub">Hidden Note · 茶社餐饮</span>
+                </div>
+                <button class="hn-menu-sheet-close" id="hn-menu-close-btn">✕</button>
+            </div>
+        </div>
+        <!-- Tabs -->
+        <div class="hn-menu-tabs">
+            <button class="hn-menu-tab active" data-menu-tab="tea">Tea Journey · 茶</button>
+            <button class="hn-menu-tab" data-menu-tab="food">Food & Drinks · 餐</button>
+        </div>
+        <!-- Scrollable body -->
+        <div class="hn-menu-body">
+            <div class="hn-menu-section active" id="hn-menu-tea">
+                <div class="hn-menu-loading" id="hn-menu-tea-loading">Loading tea menu…</div>
+            </div>
+            <div class="hn-menu-section" id="hn-menu-food">
+                <div class="hn-menu-loading" id="hn-menu-food-loading">Loading food menu…</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── QR SCANNER MODAL ───────────────────────────────────────────────────── -->
+<div class="hn-qr-modal" id="patron-qr-modal">
+    <video id="patron-qr-video" playsinline></video>
+    <p id="patron-qr-status">Requesting camera access…</p>
+    <button class="hn-qr-close" id="patron-qr-close-btn">Cancel</button>
+</div>
+
+<!-- Hidden elements kept for patron.js compatibility -->
+<div style="display:none;"><div class="landing-container"></div></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/static/i18n.js"></script>
+<script src="/static/patron.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+// ── LANGUAGE ────────────────────────────────────────────────────────────────
+const _langs = ['en','th','cn'];
+let _curLang = (typeof HN_I18N !== 'undefined' ? HN_I18N.currentLang : null)
+               || localStorage.getItem('hn_lang') || 'en';
+
+function _setLang(l) {
+    _curLang = l;
+    const langBtn = document.getElementById('hn-lang-btn');
+    if (langBtn) langBtn.textContent = l === 'cn' ? '中' : l;
+    document.querySelectorAll('#hn-drawer-lang button').forEach(b =>
+        b.classList.toggle('active', b.dataset.lang === l));
+    if (typeof HN_I18N !== 'undefined') HN_I18N.setLang(l);
+    localStorage.setItem('hn_lang', l);
+}
+
+const _langBtn = document.getElementById('hn-lang-btn');
+if (_langBtn) _langBtn.addEventListener('click', () => {
+    _setLang(_langs[(_langs.indexOf(_curLang) + 1) % _langs.length]);
+});
+document.querySelectorAll('#hn-drawer-lang button').forEach(b =>
+    b.addEventListener('click', () => _setLang(b.dataset.lang)));
+_setLang(_curLang);
+
+// ── DRAWER ───────────────────────────────────────────────────────────────────
+const drawer  = document.getElementById('hn-drawer');
+const overlay = document.getElementById('hn-drawer-overlay');
+const burger  = document.getElementById('hn-burger-btn');
+
+function openDrawer()  {
+    if (!drawer || !overlay || !burger) return;
+    drawer.classList.add('open'); overlay.classList.add('open'); burger.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeDrawer() {
+    if (!drawer || !overlay || !burger) return;
+    drawer.classList.remove('open'); overlay.classList.remove('open'); burger.classList.remove('open');
+    document.body.style.overflow = '';
+    document.querySelectorAll('.hn-drawer-panel').forEach(p => p.classList.remove('open'));
+}
+
+if (burger) burger.addEventListener('click', () => drawer.classList.contains('open') ? closeDrawer() : openDrawer());
+const drawerClose = document.getElementById('hn-drawer-close');
+if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+if (overlay) overlay.addEventListener('click', closeDrawer);
+
+document.querySelectorAll('.hn-drawer-link[data-panel]').forEach(link =>
+    link.addEventListener('click', () => {
+        const p = document.getElementById('panel-' + link.dataset.panel);
+        if (p) p.classList.add('open');
+    }));
+document.querySelectorAll('[data-close-panel]').forEach(btn =>
+    btn.addEventListener('click', () => btn.closest('.hn-drawer-panel').classList.remove('open')));
+
+// ── LOGIN MODAL ──────────────────────────────────────────────────────────────
+const loginModal = document.getElementById('hn-login-modal');
+
+function openLoginModal(pane) {
+    if (!loginModal) return;
+    loginModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (pane) {
+        document.querySelectorAll('.hn-modal-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.hn-modal-pane').forEach(p => p.classList.remove('active'));
+        const tabEl = document.querySelector(`.hn-modal-tab[data-pane="${pane}"]`);
+        if (tabEl) tabEl.classList.add('active');
+        const paneEl = document.getElementById(pane);
+        if (paneEl) paneEl.classList.add('active');
+    }
+}
+
+const loginTrigger = document.getElementById('hn-login-trigger');
+if (loginTrigger) loginTrigger.addEventListener('click', () => openLoginModal());
+
+const modalClose = document.getElementById('hn-modal-close');
+if (modalClose) modalClose.addEventListener('click', () => {
+    loginModal.classList.remove('open'); document.body.style.overflow = ''; });
+
+if (loginModal) loginModal.addEventListener('click', e => {
+    if (e.target === loginModal) { loginModal.classList.remove('open'); document.body.style.overflow = ''; }
+});
+document.querySelectorAll('.hn-modal-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.hn-modal-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.hn-modal-pane').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        const paneEl = document.getElementById(tab.dataset.pane);
+        if (paneEl) paneEl.classList.add('active');
+    });
+});
+
+// ── CONCIERGE ────────────────────────────────────────────────────────────────
+const conciergeSendBtn = document.getElementById('concierge-send-btn');
+if (conciergeSendBtn) conciergeSendBtn.addEventListener('click', async () => {
+    const name    = document.getElementById('concierge-name').value.trim();
+    const contact = document.getElementById('concierge-contact').value.trim();
+    const msg     = document.getElementById('concierge-msg').value.trim();
+    const status  = document.getElementById('concierge-status');
+    if (!name || !msg) { status.textContent='Please enter your name and message.'; status.style.color='#d07070'; return; }
+    status.textContent='Sending…'; status.style.color='rgba(240,234,224,0.4)';
+    try {
+        const res = await fetch('/api/concierge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,contact,message:msg})});
+        if (res.ok) {
+            status.textContent='Message sent. We will be in touch.'; status.style.color='#7EC8A4';
+            ['concierge-name','concierge-contact','concierge-msg'].forEach(id => document.getElementById(id).value='');
+        } else { status.textContent='Failed to send. Please try again.'; status.style.color='#d07070'; }
+    } catch(e) { status.textContent='Connection error. Please try again.'; status.style.color='#d07070'; }
+});
+
+// ── UPCOMING EVENTS ──────────────────────────────────────────────────────────
+(async () => {
+    const div = document.getElementById('upcoming-events-preview');
+    if (!div) return;
+    try {
+        const data = await fetch('/api/promotions').then(r => r.json());
+        const evts = (data.events || []).sort((a,b) => new Date(a.event_date)-new Date(b.event_date)).slice(0,4);
+        if (!evts.length) { div.innerHTML='<p style="color:rgba(240,234,224,0.28);font-size:0.84rem;font-style:italic;">No upcoming events.</p>'; return; }
+        div.innerHTML = evts.map(e => `
+            <div class="hn-event-item">
+                <div class="hn-event-name">${e.name}</div>
+                <div class="hn-event-date">${new Date(e.event_date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</div>
+            </div>`).join('');
+    } catch(e) { div.innerHTML='<p style="color:rgba(240,234,224,0.28);font-size:0.84rem;font-style:italic;">Unable to load events.</p>'; }
+})();
+
+// ── TEA WORLD CTA BUTTONS ─────────────────────────────────────────────────
+const teaJoinBtn = document.getElementById('hn-tea-join-btn');
+if (teaJoinBtn) teaJoinBtn.addEventListener('click', () => openLoginModal('pane-register'));
+
+const teaLearnBtn = document.getElementById('hn-tea-learn-btn');
+if (teaLearnBtn) teaLearnBtn.addEventListener('click', () => {
+    openDrawer();
+    const panel = document.getElementById('panel-about');
+    if (panel) setTimeout(() => panel.classList.add('open'), 200);
+});
+
+// ── EVENTS JOIN NUDGE BUTTON ──────────────────────────────────────────────
+const eventsJoinBtn = document.getElementById('hn-events-join-btn');
+if (eventsJoinBtn) eventsJoinBtn.addEventListener('click', () => openLoginModal('pane-register'));
+
+// ── MENU BOTTOM SHEET ─────────────────────────────────────────────────────
+const menuOverlay = document.getElementById('hn-menu-overlay');
+const menuCloseBtn = document.getElementById('hn-menu-close-btn');
+const menuOpenBtn = document.getElementById('hn-menu-open-btn');
+let _menuLoaded = false;
+
+function openMenuSheet() {
+    if (!menuOverlay) return;
+    menuOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (!_menuLoaded) loadMenuData();
+}
+function closeMenuSheet() {
+    if (!menuOverlay) return;
+    menuOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+if (menuOpenBtn) menuOpenBtn.addEventListener('click', openMenuSheet);
+if (menuCloseBtn) menuCloseBtn.addEventListener('click', closeMenuSheet);
+if (menuOverlay) menuOverlay.addEventListener('click', e => { if (e.target === menuOverlay) closeMenuSheet(); });
+
+document.querySelectorAll('.hn-menu-tab[data-menu-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.hn-menu-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.hn-menu-section').forEach(s => s.classList.remove('active'));
+        tab.classList.add('active');
+        const secEl = document.getElementById('hn-menu-' + tab.dataset.menuTab);
+        if (secEl) secEl.classList.add('active');
+    });
+});
+
+async function loadMenuData() {
+    _menuLoaded = true;
+    try {
+        const products = await fetch('/api/products').then(r => {
+            if (!r.ok) throw new Error('API error ' + r.status);
+            return r.json();
+        });
+
+        const teaItems = (Array.isArray(products) ? products : [])
+            .filter(p => p.category && (
+                p.category.toLowerCase().includes('tea') ||
+                p.category.toLowerCase().includes('茶') ||
+                p.type === 'tea' || p.section === 'tea'
+            ));
+        const teaEl = document.getElementById('hn-menu-tea');
+        if (!teaItems.length) {
+            const allTea = (Array.isArray(products) ? products : [])
+                .filter(p => !(p.category || '').toLowerCase().includes('food') &&
+                             !(p.category || '').toLowerCase().includes('bite') &&
+                             !(p.category || '').toLowerCase().includes('snack') &&
+                             !(p.category || '').toLowerCase().includes('dessert') &&
+                             !(p.category || '').toLowerCase().includes('kitchen'));
+            renderMenuItems(teaEl, allTea, 'tea');
+        } else {
+            renderMenuItems(teaEl, teaItems, 'tea');
+        }
+
+        const foodItems = (Array.isArray(products) ? products : [])
+            .filter(p => p.category && (
+                p.category.toLowerCase().includes('food') ||
+                p.category.toLowerCase().includes('bite') ||
+                p.category.toLowerCase().includes('snack') ||
+                p.category.toLowerCase().includes('dessert') ||
+                p.category.toLowerCase().includes('kitchen') ||
+                p.category.toLowerCase().includes('drink') && !p.category.toLowerCase().includes('tea')
+            ));
+        const foodEl = document.getElementById('hn-menu-food');
+        if (!foodItems.length) {
+            const allFood = (Array.isArray(products) ? products : [])
+                .filter(p => (p.category || '').toLowerCase().includes('food') || (p.section || '') === 'food');
+            renderMenuItems(foodEl, allFood, 'food');
+        } else {
+            renderMenuItems(foodEl, foodItems, 'food');
+        }
+    } catch(err) {
+        const tl = document.getElementById('hn-menu-tea-loading');
+        const fl = document.getElementById('hn-menu-food-loading');
+        if (tl) tl.textContent = 'Unable to load menu. Please ask our team.';
+        if (fl) fl.textContent = 'Unable to load menu. Please ask our team.';
+    }
+}
+
+function renderMenuItems(container, items, type) {
+    if (!container) return;
+    if (!items || !items.length) {
+        container.innerHTML = `<div class="hn-menu-loading">No items available.</div>`;
+        return;
+    }
+    let html = '';
+    if (type === 'tea') {
+        html += `<div class="hn-menu-journey-note"><p>Each tea is prepared gongfu-style — ask our team about origin, processing, and recommended steeping for your selection.</p></div>`;
+    }
+    const groups = {};
+    items.forEach(p => {
+        const cat = p.category || 'Other';
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(p);
+    });
+    Object.entries(groups).forEach(([cat, catItems]) => {
+        html += `<div class="hn-menu-cat-label">${cat}</div>`;
+        catItems.forEach(p => {
+            const price = p.price != null ? `฿${parseFloat(p.price).toFixed(0)}` : '';
+            html += `<div class="hn-menu-item">
+                <div class="hn-menu-item-left">
+                    <div class="hn-menu-item-name">${p.name || ''}</div>
+                    ${p.description ? `<div class="hn-menu-item-sub">${p.description}</div>` : ''}
+                </div>
+                ${price ? `<div class="hn-menu-item-price">${price}</div>` : ''}
+            </div>`;
+        });
+    });
+    container.innerHTML = html;
+}
+
+}); // end DOMContentLoaded
+
+// ── SERVICE WORKER ────────────────────────────────────────────────────────────
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/static/sw.js')
+            .then(r => console.log('[SW] Registered:', r.scope))
+            .catch(e => console.warn('[SW] Registration failed:', e));
+    });
+}
+</script>
+</body>
+</html>

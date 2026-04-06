@@ -1,0 +1,392 @@
+{
+    "apparatus": {},
+    "ceramics": {
+        "song_dian__\u5efa\u76cf": {
+            "description": "The soul of Song tea. A black-glazed ceramic bowl from Jian'ning, Fujian. Its da",
+            "era": "Song",
+            "filename": "ceramic_song_dian__.jpg",
+            "piece_id": "\u5efa\u76cf",
+            "set_id": "song_dian",
+            "url": "/static/tea_ceramics/ceramic_song_dian__.jpg"
+        },
+        "ming_qing_gongfu__\u8336\u5219": {
+            "set_id": "ming_qing_gongfu",
+            "piece_id": "\u8336\u5219",
+            "patron_hidden": true
+        },
+        "ming_qing_gongfu__\u516d\u541b\u5b50": {
+            "set_id": "ming_qing_gongfu",
+            "piece_id": "\u516d\u541b\u5b50",
+            "patron_hidden": true
+        },
+        "ming_qing_gongfu__\u8336\u76d8": {
+            "set_id": "ming_qing_gongfu",
+            "piece_id": "\u8336\u76d8",
+            "patron_hidden": true
+        },
+        "ming_qing_gongfu__\u8336\u6f0f": {
+            "set_id": "ming_qing_gongfu",
+            "piece_id": "\u8336\u6f0f",
+            "patron_hidden": true
+        },
+        "ming_qing_gongfu__\u76d6\u7897": {
+            "set_id": "ming_qing_gongfu",
+            "piece_id": "\u76d6\u7897",
+            "patron_hidden": false,
+            "photos": [
+                {
+                    "url": "/static/tea_ceramics/ceramic_ming_qing_gongfu___0.webp",
+                    "filename": "ceramic_ming_qing_gongfu___0.webp",
+                    "name": "dragon",
+                    "era": "Ming",
+                    "description": ""
+                },
+                {
+                    "url": "/static/tea_ceramics/ceramic_ming_qing_gongfu___1.png",
+                    "filename": "ceramic_ming_qing_gongfu___1.png",
+                    "name": "phoenix",
+                    "era": "Ming",
+                    "description": ""
+                },
+                {
+                    "url": "/static/tea_ceramics/ceramic_ming_qing_gongfu___2.png",
+                    "filename": "ceramic_ming_qing_gongfu___2.png",
+                    "name": "\u9e92\u9e9f",
+                    "era": "Ming",
+                    "description": ""
+                }
+            ],
+            "url": "/static/tea_ceramics/ceramic_ming_qing_gongfu___0.webp"
+        },
+        "song_dian__\u8336\u7b45": {
+            "set_id": "song_dian",
+            "piece_id": "\u8336\u7b45",
+            "patron_hidden": true
+        },
+        "song_dian__\u8336\u5219": {
+            "set_id": "song_dian",
+            "piece_id": "\u8336\u5219",
+            "patron_hidden": true
+        },
+        "song_dian__\u8336\u76cf\u6258": {
+            "set_id": "song_dian",
+            "piece_id": "\u8336\u76cf\u6258",
+            "patron_hidden": true
+        },
+        "song_dian__\u8336\u9488": {
+            "set_id": "song_dian",
+            "piece_id": "\u8336\u9488",
+            "patron_hidden": true
+        },
+        "ming_qing_gongfu__\u7d2b\u7802\u58f6": {
+            "set_id": "ming_qing_gongfu",
+            "piece_id": "\u7d2b\u7802\u58f6",
+            "patron_hidden": false,
+            "photos": [
+                {
+                    "url": "/static/tea_ceramics/ceramic_ming_qing_gongfu___0.webp",
+                    "filename": "ceramic_ming_qing_gongfu___0.webp",
+                    "name": "",
+                    "era": "Tang",
+                    "description": "The crown jewel of gongfu tea. Made from purple, red, or green Yixing clay \u2014 unglazed, porous. Absorbs tea oils over years, developing a \"teapot patina\" (\u8336\u57a2) that improves with age. A well-seasoned Yixing teapot is said to brew tea from water alone."
+                }
+            ],
+            "url": "/static/tea_ceramics/ceramic_ming_qing_gongfu___0.webp"
+        }
+    },
+    "methods": {},
+    "regions": {
+        "fujian": {
+            "climate": "Subtropical coast & mountain, mineral-rich soil",
+            "description": "Home of White Tea and Oolong. The rocky cliffs of Wuyi and the coastal mists of Fuding produce teas of extraordinary mineral depth and floral complexity.",
+            "name": "\u534e\u5357\u8336\u533a",
+            "nameEn": "South China",
+            "subtitle": "Mountains of Mist & Rock"
+        },
+        "yunnan": {
+            "climate": "Tropical highland, 1200\u20132500m altitude",
+            "description": "The cradle of all tea. Ancient arbor trees thousands of years old. The birthplace of Pu'er, where tea is still harvested from wild trees rooted before the Pyramids were built.",
+            "name": "\u4e91\u5357\u8336\u533a",
+            "nameEn": "Yunnan",
+            "subtitle": "Southwest Ancient Forests"
+        }
+    },
+    "teas": {
+        "white_silver_needle": {
+            "brewingMethods": [
+                "gongfu",
+                "cold_steep",
+                "grandpa_style"
+            ],
+            "description": "The emperor of white teas. Only the single furled bud, coated in silver down, picked before opening. Naturally withered, never fired. Tastes of morning dew and distant flowers.",
+            "harvest": "Pre-Qingming (\u660e\u524d), single bud only",
+            "hidden": true,
+            "medicinal": "Fever reduction (\u9000\u70ed\u795b\u6691), liver protection, powerful antioxidant",
+            "name": "\u767d\u6beb\u94f6\u9488\u00b7\u798f\u9f0e",
+            "nameEn": "Silver Needle (Bai Hao Yinzhen)",
+            "treeAge": "Da Bai cultivar, 20\u201340 years",
+            "vintage": ""
+        },
+        "puer_raw": {
+            "name": "\u751f\u666e\u6d31",
+            "nameEn": "Raw Puer (Sheng)",
+            "description": "Living tea. Raw Pu'er ferments naturally over decades, evolving from bitter and astringent to smooth, camphor-sweet, and profound. Each cake is a time capsule.",
+            "treeAge": "Ancient arbor, 100\u2013800+ years",
+            "harvest": "Spring (\u660e\u524d) or Autumn",
+            "vintage": "Aged 3\u201330 years",
+            "medicinal": "Supports digestion, lowers cholesterol, antioxidant-rich (\u8336\u591a\u915a)",
+            "hidden": true,
+            "brewingMethods": [
+                "boiling",
+                "gongfu",
+                "cold_steep"
+            ]
+        },
+        "puer_ripe": {
+            "name": "\u719f\u666e\u6d31",
+            "nameEn": "Ripe Puer (Shou)",
+            "description": "Earth transformed. Through controlled wet-piling, ripe Pu'er achieves in months what raw Pu'er takes decades. Dark, smooth, earthy \u2014 like drinking an ancient forest.",
+            "treeAge": "Plantation or Ancient arbor",
+            "harvest": "Autumn harvest preferred",
+            "vintage": "Fermented 45\u201360 days (\u6e25\u5806)",
+            "medicinal": "Strongest fat-dissolving properties, warms the stomach, regulates blood pressure",
+            "hidden": true,
+            "brewingMethods": [
+                "boiling",
+                "gongfu"
+            ]
+        },
+        "biluochun_js": {
+            "name": "\u6d1e\u5ead\u78a7\u87ba\u6625 (\u6c5f\u82cf)",
+            "nameEn": "Biluochun Dongtingshan",
+            "description": "The true origin of Biluochun \u2014 grown interplanted with fruit orchards on Dongting Mountain in Suzhou. The tea absorbs natural fruit fragrance from the soil and air. Imperial tribute since Tang Dynasty.",
+            "treeAge": "Interplanted with fruit trees (peach, plum, apricot)",
+            "harvest": "Pre-Qingming, pre-dawn",
+            "vintage": "True origin: Suzhou Dongting",
+            "medicinal": "Antioxidant, anti-fatigue, heart protective",
+            "hidden": true,
+            "brewingMethods": []
+        },
+        "custom_\u4e5d\u66f2\u7ea2\u6885_1772865495755": {
+            "name": "\u4e5d\u66f2\u7ea2\u6885",
+            "nameEn": "Nine-Curve Red Plum Tea",
+            "region": "zhejiang",
+            "type": "oolong",
+            "description": "Unique and elegant floral and honey fragrance\n\u72ec\u7279\u7684\u5e7d\u96c5\u82b1\u9999\u548c\u871c\u9999\u3002",
+            "treeAge": "300 years",
+            "harvest": "Spring",
+            "vintage": "1 month",
+            "medicinal": "It quenches thirst, warms the heart and nourishes the stomach, improves eyesight and refreshes the mind, and strengthens the body.",
+            "brewingMethods": [
+                "cha_hai"
+            ],
+            "_isCustom": true,
+            "hidden": false,
+            "category": "\u9752\u8336 \u00b7 Oolong",
+            "categoryEn": "Oolong"
+        },
+        "custom_\u6613\u6b66\u53e4\u6811\u751f\u666e\u6d31_1773139835091": {
+            "name": "\u6613\u6b66\u53e4\u6811\u751f\u666e\u6d31",
+            "nameEn": "Yiwu Ancient Pu-erh",
+            "region": "yunnan",
+            "type": "dark",
+            "category": "\u9ed1\u8336 \u00b7 Dark Tea",
+            "categoryEn": "Dark Tea",
+            "description": "\"Queen of Pu-erh\" - \u67d4\u4e2d\u5e26\u521a\n- Sweet when cool - \u8d8a\u51c9\u8d8a\u751c\nTexture : Silky\nFlavor: Honey, Rock sugar",
+            "treeAge": "300 - 500 years. ",
+            "harvest": "Spring (\u5934\u6625)",
+            "vintage": "0 - 3 years",
+            "medicinal": "High in polyphenols, amino acid (L-theanine), support cardiovascular health, and aid digestion. ",
+            "tcmNature": "",
+            "character": [],
+            "brewingMethods": [
+                "gongfu",
+                "cha_hai"
+            ],
+            "_isCustom": true,
+            "hidden": false
+        },
+        "custom_\u5e15\u6c99\u53e4\u6811\u7ea2_1773476122329": {
+            "name": "\u5e15\u6c99\u53e4\u6811\u7ea2",
+            "nameEn": "Pasha Ancient Tree Red Tea",
+            "region": "yunnan",
+            "type": "black",
+            "category": "\u7ea2\u8336 \u00b7 Black Tea",
+            "categoryEn": "Black Tea",
+            "description": "Sweet and smooth, with a natural wild charm and \"old charm\".",
+            "treeAge": "300 years +++",
+            "harvest": "Spring 2024",
+            "vintage": "2 years",
+            "medicinal": "nourish the stomach, reducing fat and aiding weight loss, fighting oxidation and aging, refreshing the mind and relieving fatigue, and lowering blood pressure, blood sugar, and cholesterol.",
+            "tcmNature": "",
+            "character": [],
+            "brewingMethods": [
+                "gongfu",
+                "cha_hai"
+            ],
+            "_isCustom": true,
+            "hidden": false
+        },
+        "yunnan_black": {
+            "name": "\u6ec7\u7ea2 \u00b7 \u4e91\u5357\u7ea2\u8336",
+            "nameEn": "Dian Hong (Yunnan Black)",
+            "description": "The golden standard. Yunnan's large-leaf cultivar produces black tea with natural honey-malt sweetness and golden tips. Deep amber liquor, no bitterness.",
+            "treeAge": "Ancient arbor preferred (\u5927\u53f6\u79cd)",
+            "harvest": "Spring Golden Tips",
+            "vintage": "Single-season",
+            "medicinal": "Warms the stomach, improves circulation, rich in theaflavins",
+            "hidden": true,
+            "brewingMethods": [
+                "gongfu",
+                "western",
+                "milk_tea"
+            ]
+        },
+        "yunnan_white": {
+            "name": "\u4e91\u5357\u767d\u8336",
+            "nameEn": "Yunnan White",
+            "description": "White tea from Yunnan's ancient trees \u2014 larger leaves than Fujian, bolder character. Sun-withered and dried. Bridges white and dark tea traditions.",
+            "treeAge": "Ancient arbor large-leaf",
+            "harvest": "Early Spring",
+            "vintage": "Single-season, sun-dried",
+            "medicinal": "Anti-inflammatory, liver protective, improves with age",
+            "hidden": true,
+            "brewingMethods": [
+                "boiling",
+                "gongfu",
+                "cold_steep"
+            ]
+        },
+        "white_peony": {
+            "name": "\u767d\u7261\u4e39",
+            "nameEn": "White Peony (Bai Mudan)",
+            "description": "One bud, two leaves \u2014 like a flower. More complex and floral than Silver Needle. The leaves add body and a fuller texture while retaining white tea's signature delicacy.",
+            "treeAge": "Da Bai or Shui Xian cultivar",
+            "harvest": "Spring, one bud + two leaves",
+            "vintage": "Best aged 3+ years",
+            "medicinal": "Balances \u9634 (Yin), cools summer heat, protects the liver",
+            "hidden": true,
+            "brewingMethods": [
+                "boiling",
+                "gongfu",
+                "cold_steep"
+            ]
+        },
+        "wuyi_rock": {
+            "name": "\u6b66\u5937\u5ca9\u8336 \u00b7 \u5927\u7ea2\u888d",
+            "nameEn": "Wuyi Rock Oolong (Da Hong Pao)",
+            "description": "The King of Tea. Da Hong Pao from the cliffs of Wuyi Mountain \u2014 heavily roasted, mineralic, with a persistent \"rock rhyme\" (\u5ca9\u97f5) that lingers for minutes. The original mother bushes are priceless national treasures.",
+            "treeAge": "Cliff-growing, mineral-fed",
+            "harvest": "Late Spring (\u8c37\u96e8 after)",
+            "vintage": "Rock mineral (\u5ca9\u97f5) character deepens with age",
+            "medicinal": "Aids digestion, clears oiliness, balances \u9634\u9633",
+            "hidden": true,
+            "brewingMethods": [
+                "gongfu",
+                "cha_hai"
+            ]
+        },
+        "fujian_black": {
+            "name": "\u6b63\u5c71\u5c0f\u79cd \u00b7 \u91d1\u9a8f\u7709",
+            "nameEn": "Lapsang Souchong / Jin Jun Mei",
+            "description": "The world's first black tea. Lapsang Souchong \u2014 smoke-dried over pine. Jin Jun Mei \u2014 the luxury pinnacle, entirely golden buds, naturally sweet without any smoke. Two souls, one lineage.",
+            "treeAge": "Wuyi mountain old cultivar",
+            "harvest": "Spring golden buds (\u91d1\u9a8f\u7709) or leaves (\u5c0f\u79cd)",
+            "vintage": "Zhengshan (\u6b63\u5c71) denotes true Wuyi origin",
+            "medicinal": "Warms the body, aids digestion, rich in theaflavins for immunity",
+            "hidden": true,
+            "brewingMethods": [
+                "gongfu",
+                "western"
+            ]
+        },
+        "longjing": {
+            "name": "\u9f99\u4e95 \u00b7 \u897f\u6e56\u9f99\u4e95",
+            "nameEn": "Longjing (Dragon Well)",
+            "description": "The most celebrated Chinese tea. West Lake Dragon Well \u2014 flat, jade-green leaves pan-fired by hand in a wok to create chestnut sweetness and luminous pale-green liquor. Imperial tribute for over 1200 years.",
+            "treeAge": "\u9f99\u575e / \u897f\u6e56 terroir-specific",
+            "harvest": "Before April 4th (\u660e\u524d), hand-fired",
+            "vintage": "Pre-Qingming (\u660e\u524d) is paramount",
+            "medicinal": "Anti-radiation (\u7535\u8111\u65cf\u9996\u9009), antioxidant-rich, cools heat",
+            "hidden": true,
+            "brewingMethods": [
+                "glass_brewing",
+                "grandpa_style",
+                "upper_invest"
+            ]
+        },
+        "anji_white": {
+            "name": "\u5b89\u5409\u767d\u8336",
+            "nameEn": "Anji White (Green Tea)",
+            "description": "A green tea that looks white. The Anji White cultivar produces pale jade leaves in cool spring \u2014 they whiten due to lack of chlorophyll. The highest natural L-theanine content of any tea: calm focus in a cup.",
+            "treeAge": "\u767d\u53f6\u4e00\u53f7 cultivar \u2014 appears white in spring",
+            "harvest": "Strictly pre-Qingming, 10-day window only",
+            "vintage": "Temperature-sensitive albino cultivar",
+            "medicinal": "Highest known L-theanine (induces alpha waves), stress reduction, mental clarity",
+            "hidden": false,
+            "brewingMethods": [
+                "dian_cha",
+                "glass_brewing",
+                "grandpa_style"
+            ]
+        },
+        "biluochun_zj": {
+            "name": "\u78a7\u87ba\u6625 (\u6d59\u6c5f)",
+            "nameEn": "Biluochun (Zhejiang)",
+            "description": "Frightened by its fragrance. Biluochun (\u78a7\u87ba\u6625 means Green Snail Spring) \u2014 tiny coiled buds of extraordinary fragrance. Legend says workers carried it in their chest to keep it warm, and its scent filled the mountain.",
+            "treeAge": "Tightly coiled single-bud",
+            "harvest": "Pre-dawn harvest, coiled by hand",
+            "vintage": "Pre-Qingming first harvest",
+            "medicinal": "Antioxidant, improves alertness, rich in vitamin C",
+            "hidden": true,
+            "brewingMethods": [
+                "glass_brewing",
+                "upper_invest"
+            ]
+        },
+        "huangshan_maofeng": {
+            "name": "\u9ec4\u5c71\u6bdb\u5cf0",
+            "nameEn": "Huangshan Maofeng",
+            "description": "The soul of Yellow Mountain. Mao Feng (Fur Peak) \u2014 named for its downy tips and mountain-peak shape. Grown in clouds above 1000m, each leaf holds the mist of Huangshan.",
+            "treeAge": "Wild growing in Yellow Mountain cloud forest",
+            "harvest": "Spring, one bud two leaves",
+            "vintage": "Pre-Qingming from Yellow Mountain",
+            "medicinal": "Antioxidant, improves memory and focus, gentle on the stomach",
+            "hidden": true,
+            "brewingMethods": [
+                "gongfu",
+                "glass_brewing",
+                "grandpa_style"
+            ]
+        },
+        "keemun": {
+            "name": "\u7941\u95e8\u7ea2\u8336 \u00b7 \u7941\u7ea2",
+            "nameEn": "Keemun (Qimen Black)",
+            "description": "China's most internationally celebrated black tea \u2014 the backbone of English Breakfast and Earl Grey. The \"Burgundy of tea\": wine-like complexity, natural orchid and fruity fragrance (\u7941\u95e8\u9999).",
+            "treeAge": "Zhu Ye Zhong local cultivar",
+            "harvest": "Spring first flush",
+            "vintage": "World-renowned since 1875",
+            "medicinal": "Warms the stomach, antioxidant, supports cardiovascular health",
+            "hidden": true,
+            "brewingMethods": [
+                "gongfu",
+                "western",
+                "milk_tea"
+            ]
+        },
+        "huoshan_yellow": {
+            "name": "\u970d\u5c71\u9ec4\u82bd",
+            "nameEn": "Huoshan Yellow Bud",
+            "description": "The most misunderstood category. Yellow tea is green tea given one extra step: \u95f7\u9ec4 (sealed yellowing) \u2014 the leaves are wrapped warm, allowing a gentle transformation. The result: the freshness of green with none of the astringency.",
+            "treeAge": "Mountain cultivar, Huoshan county",
+            "harvest": "Strictly pre-Qingming, 2-week window",
+            "vintage": "Among China's rarest teas",
+            "medicinal": "Healthiest for digestion (best for sensitive stomachs), regulates spleen and stomach (\u5065\u813e\u76ca\u80c3)",
+            "hidden": true,
+            "brewingMethods": [
+                "glass_brewing",
+                "grandpa_style"
+            ]
+        }
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "events": [
+        {
+            "name": "Tea Workshop with Net",
+            "event_date": "2026-12-10",
+            "start_time": "16:20",
+            "end_time": "00:00",
+            "description": "Join us with our Tea Master with 15 years of experience, Net in our latest Tea Workshop!",
+            "price": 500.0,
+            "access_tier": [
+                "Entry",
+                "Gold",
+                "Platinum",
+                "Diamond",
+                "Centurion",
+                "Founding Member"
+            ],
+            "id": "8b181968"
+        }
+    ],
+    "promotions": []
+}

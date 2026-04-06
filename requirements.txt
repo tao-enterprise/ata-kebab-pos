@@ -1,0 +1,25 @@
+# ATA Kebab POS — Python dependencies
+# Install: pip install -r requirements.txt
+
+# Web framework & server
+flask>=3.0.0
+flask-cors>=4.0.0
+waitress>=3.0.0
+
+# Database
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.9
+
+# Auth
+bcrypt>=4.1.0
+PyJWT>=2.8.0
+
+# Utilities
+python-dotenv>=1.0.0
+werkzeug>=3.0.0
+
+# ESC/POS thermal printing (GAP-04)
+python-escpos>=3.1.0
+
+# AI assistant (Claude API)
+anthropic>=0.40.0

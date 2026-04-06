@@ -1,0 +1,4 @@
+{
+    "_README": "BUG-02 FIX: The SendGrid API key has been removed from this file. Set secrets via environment variables instead. The key that was stored here (SG.1ZqK1u...) MUST be rotated immediately in the SendGrid dashboard as it is now compromised.",
+    "_SETUP": "Add to your shell or .env file: SENDGRID_API_KEY=SG.xxxx  |  SENDER_EMAIL=you@example.com  |  APP_SECRET_TOKEN=your-long-random-secret"
+}

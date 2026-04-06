@@ -1,0 +1,65 @@
+{
+    "tier1": {
+        "name": "The First Sip",
+        "rewards": [
+            {
+                "id": "T1R1",
+                "points": 500,
+                "name": "Complimentary Cup of Wellness Tea",
+                "description": "Your choice of one 50\u0e3f herbal blend tea."
+            },
+            {
+                "id": "T1R2",
+                "points": 600,
+                "name": "A Freshly-Baked Treat",
+                "description": "Enjoy a complimentary 'Golden Crispy Croissant' or 'Chocolatine,' served hot."
+            }
+        ]
+    },
+    "tier2": {
+        "name": "The Social Soul",
+        "rewards": [
+            {
+                "id": "T2R1",
+                "points": 900,
+                "name": "A Pot of Premium Tea",
+                "description": "Redeem for a pot of any specialty tea up to 125\u0e3f in value."
+            },
+            {
+                "id": "T2R2",
+                "points": 1500,
+                "name": "Badminton with a Buddy (50% Off)",
+                "description": "Receive a 50% discount on one 'Badminton with Obama' session."
+            },
+            {
+                "id": "T2R3",
+                "points": 2000,
+                "name": "A Pack of Oolong to Go",
+                "description": "Take home a pack of GABA Winter Jade or Tie Guan Yin Oolong tea (a 450\u0e3f-500\u0e3f value)."
+            }
+        ]
+    },
+    "tier3": {
+        "name": "The Tao Master",
+        "rewards": [
+            {
+                "id": "T3R1",
+                "points": 2500,
+                "name": "Complimentary Badminton Session",
+                "description": "Enjoy one free 'Badminton with Obama' session (a 200\u0e3f value)."
+            },
+            {
+                "id": "T3R2",
+                "points": 4000,
+                "name": "The Ultimate Rejuvenation Session",
+                "description": "Experience a complimentary 'Sauna and Ice-cold Plunge' session (a 400\u0e3f value)."
+            },
+            {
+                "id": "T3R3",
+                "points": 5000,
+                "name": "Private Tea Tasting for Two",
+                "description": "A guided tasting of three of our most premium teas."
+            }
+        ]
+    }
+}

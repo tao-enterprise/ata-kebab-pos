@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATA Kebab POS</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+    <script defer src="/static/main.js"></script>
+    <meta name="theme-color" content="#1A0A00">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ══ LOGIN VIEW ══════════════════════════════════════════════════════ -->
+    <div id="login-view" class="view active">
+        <div class="login-container">
+
+            <select id="login-lang-selector" class="language-selector language-selector-float">
+                <option value="en">🇬🇧 English</option>
+                <option value="km">🇰🇭 ភាសាខ្មែរ</option>
+                <option value="tr">🇹🇷 Türkçe</option>
+                <option value="ar">🇸🇦 العربية</option>
+                <option value="ru">🇷🇺 Русский</option>
+            </select>
+
+            <div class="login-logo">
+                <div class="logo-flame">🔥</div>
+                <h1 class="title">ATA KEBAB</h1>
+                <p class="login-subtitle" data-i18n="pos_system">Point of Sale System</p>
+            </div>
+
+            <!-- Branch selector -->
+            <div class="branch-select-wrap">
+                <label data-i18n="select_branch">Select Branch</label>
+                <select id="login-branch-selector" required>
+                    <option value="" disabled selected data-i18n="choose_branch">— Choose your branch —</option>
+                    <option value="orussey">ATA KEBAB (Orussey Market)</option>
+                    <option value="olympic">ATA KEBAB (Olympic Market)</option>
+                    <option value="russian">ATA KEBAB (Russian Market)</option>
+                </select>
+            </div>
+
+            <form id="login-form">
+                <input type="text" name="username" placeholder="Username" data-i18n-placeholder="username" required autocomplete="username">
+                <input type="password" name="password" placeholder="Password" data-i18n-placeholder="password" required autocomplete="current-password">
+                <button type="submit" data-i18n="enter">Enter</button>
+            </form>
+            <p id="error-message" class="error"></p>
+        </div>
+    </div>
+
+    <!-- ══ POS VIEW ════════════════════════════════════════════════════════ -->
+    <div id="pos-view" class="view">
+
+        <!-- Drawer overlay -->
+        <div id="admin-drawer-overlay" class="admin-drawer-overlay"></div>
+
+        <!-- Admin Drawer -->
+        <aside id="admin-drawer" class="admin-drawer admin-only">
+            <div class="drawer-header">
+                <span class="drawer-logo">🔥 ATA</span>
+                <button id="drawer-close-btn" class="drawer-close-btn" aria-label="Close menu">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="drawer-user-block">
+                <div class="drawer-user-name" id="drawer-user-name">—</div>
+                <div class="drawer-user-role" id="drawer-user-role">—</div>
+                <div class="drawer-branch-badge" id="drawer-branch-badge">—</div>
+            </div>
+
+            <nav class="drawer-nav">
+                <div class="drawer-section-label" data-i18n="nav_operations">Operations</div>
+                <button class="drawer-btn" data-action="daily-purchases">
+                    <span class="dbi">🛒</span>
+                    <span data-i18n="daily_purchases">Daily Purchases</span>
+                    <span class="drawer-badge" id="purchases-status-badge"></span>
+                </button>
+                <button class="drawer-btn" data-action="manage-products">
+                    <span class="dbi">🧾</span> <span data-i18n="manage_products">Products</span>
+                </button>
+                <button class="drawer-btn" data-action="manage-inventory">
+                    <span class="dbi">📦</span> <span data-i18n="manage_inventory">Inventory</span>
+                </button>
+                <button class="drawer-btn" data-action="manage-users">
+                    <span class="dbi">👤</span> <span data-i18n="manage_users">Manage Staff</span>
+                </button>
+
+                <div class="drawer-section-label" data-i18n="nav_reports">Reports</div>
+                <button class="drawer-btn" data-action="daily-pnl">
+                    <span class="dbi">💰</span> <span data-i18n="daily_pnl">Daily P&amp;L</span>
+                </button>
+                <button class="drawer-btn" data-action="daily-report">
+                    <span class="dbi">📅</span> <span data-i18n="daily_report">Sales Report</span>
+                </button>
+                <button class="drawer-btn" data-action="monthly-summary">
+                    <span class="dbi">📊</span> <span data-i18n="monthly_summary">Monthly Summary</span>
+                </button>
+                <button class="drawer-btn" data-action="branch-report">
+                    <span class="dbi">🗺</span> <span data-i18n="branch_report">Branch Report</span>
+                </button>
+            </nav>
+
+            <div class="drawer-footer">
+                <select class="language-selector" id="drawer-lang-selector">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="km">🇰🇭 ភាសាខ្មែរ</option>
+                    <option value="tr">🇹🇷 Türkçe</option>
+                    <option value="ar">🇸🇦 العربية</option>
+                    <option value="ru">🇷🇺 Русский</option>
+                </select>
+                <button id="drawer-logout-btn" class="drawer-btn" style="margin-top:0.5rem;color:#e57373;">
+                    <span class="dbi">🚪</span> <span data-i18n="logout">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- POS Shell -->
+        <div class="pos-shell">
+
+            <!-- Top bar -->
+            <header class="pos-topbar">
+                <button id="hamburger-btn" class="hamburger-btn admin-only" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="pos-brand">
+                    <span class="pos-brand-name">🔥 ATA KEBAB</span>
+                    <span class="pos-branch-label" id="pos-branch-label"></span>
+                </div>
+                <div class="pos-topbar-right">
+                    <span class="pos-user-label" id="pos-user-label"></span>
+                    <button id="new-transaction-btn" class="topbar-btn" data-i18n="new_transaction">New</button>
+                </div>
+            </header>
+
+            <!-- Product grid -->
+            <main class="product-area">
+                <div class="category-filter" id="category-filter"></div>
+                <div class="product-grid" id="product-grid"></div>
+            </main>
+
+            <!-- Order panel -->
+            <aside class="order-panel">
+                <div class="order-panel-header">
+                    <h2 data-i18n="current_order">Current Order</h2>
+                    <div class="order-khr-rate" id="order-khr-rate">1$ = 4,100៛</div>
+                </div>
+
+                <div id="order-list" class="order-list">
+                    <p class="empty-order-message" data-i18n="empty_order">No items in order.</p>
+                </div>
+
+                <div class="order-total">
+                    <div class="total-row">
+                        <span class="total-label" data-i18n="total">Total</span>
+                        <span id="total-amount" class="total-amount-display">$0.00</span>
+                    </div>
+                    <div class="total-row total-khr">
+                        <span class="total-label-khr">≈</span>
+                        <span id="total-amount-khr" class="total-khr-display">0 ៛</span>
+                    </div>
+                </div>
+
+                <div class="tab-actions-bar">
+                    <button id="park-order-btn" data-i18n="park_tab">Save to Tab</button>
+                    <button id="view-tabs-btn" data-i18n="view_tabs">View Tabs</button>
+                </div>
+
+                <div class="order-actions">
+                    <button id="checkout-button" data-i18n="complete_sale">Complete Sale</button>
+                    <button id="cancel-button" class="cancel" data-i18n="cancel_order">Cancel Order</button>
+                </div>
+            </aside>
+
+        </div><!-- end .pos-shell -->
+    </div>
+
+    <!-- ══ MODALS ══════════════════════════════════════════════════════════ -->
+
+    <!-- Quantity & Modifier Modal -->
+    <div class="modal-overlay" id="quantity-modal-overlay">
+        <div class="modal quantity-modal" style="max-width:450px;">
+            <h3 id="quantity-modal-title"></h3>
+            <div id="modifier-container" style="text-align:left;margin-bottom:1.5rem;border-top:1px solid #333;padding-top:1rem;"></div>
+            <div class="quantity-section">
+                <label style="font-size:0.8rem;color:#888;display:block;margin-bottom:0.5rem;" data-i18n="quantity">QUANTITY</label>
+                <div class="quantity-presets">
+                    <button>1</button><button>2</button><button>3</button><button>4</button>
+                </div>
+                <input id="quantity-input" type="number" step="1" min="1" value="1" style="font-size:1.5rem;height:50px;">
+            </div>
+            <button id="quantity-confirm-button" style="margin-top:1rem;" data-i18n="add_to_order">Add to Order</button>
+            <button class="modal-close-button cancel" data-i18n="cancel">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Discount Modal -->
+    <div class="modal-overlay" id="discount-modal-overlay">
+        <div class="modal">
+            <h3 data-i18n="apply_discount">Apply Discount</h3>
+            <p id="discount-subtotal-display"></p>
+            <div class="quantity-presets" style="margin-bottom:1rem;">
+                <button data-value="5">5%</button>
+                <button data-value="10">10%</button>
+                <button data-value="20">20%</button>
+                <button data-value="50">50%</button>
+            </div>
+            <input id="discount-input" type="number" step="1" min="0" max="100"
+                   placeholder="Custom %" style="width:100%;box-sizing:border-box;text-align:center;font-size:1.2rem;margin-bottom:1rem;" value="0">
+            <p id="discount-preview" style="font-size:1rem;color:#e67e22;height:1.2rem;margin:-0.5rem 0 1rem 0;font-weight:500;"></p>
+            <button id="discount-confirm-button" data-i18n="next_payment">Next: Payment</button>
+            <button class="modal-close-button cancel" data-i18n="cancel">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Customer Name Modal -->
+    <div class="modal-overlay" id="customer-modal-overlay">
+        <div class="modal">
+            <h3 data-i18n="customer_name">Customer Name / Table #</h3>
+            <input id="customer-name-input" type="text" placeholder="e.g. Table 3 or Ahmed"
+                   style="text-align:center;font-size:1.1rem;margin:1rem 0;">
+            <button id="customer-confirm-button" data-i18n="next_discount">Next: Discount</button>
+            <button class="modal-close-button cancel" data-i18n="cancel">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="payment-modal-overlay">
+        <div class="modal">
+            <h3 data-i18n="payment">Payment</h3>
+            <div class="modal-actions">
+                <button data-method="Cash" data-i18n="cash">Cash</button>
+                <button data-method="Bank Transfer" data-i18n="bank_transfer">Bank Transfer</button>
+            </div>
+            <button class="modal-close-button cancel" data-i18n="cancel">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div class="modal-overlay" id="receipt-modal-overlay">
+        <div class="modal receipt-modal">
+            <h3 data-i18n="receipt">Receipt</h3>
+            <div id="receipt-content"></div>
+            <button id="print-receipt-btn" style="background:#555;margin-bottom:0.5rem;">🖨 Print</button>
+            <button class="modal-close-button" data-i18n="close">Close</button>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="modal-overlay" id="report-modal-overlay">
+        <div class="modal report-modal" style="width:95vw;max-width:1200px;">
+            <h3 id="report-title">Report</h3>
+            <div id="report-datepicker" style="margin-bottom:1rem;"></div>
+            <div id="report-content" class="report-container"></div>
+            <button class="modal-close-button" data-i18n="close">Close</button>
+        </div>
+    </div>
+
+    <!-- Management Modal (products, users, inventory) -->
+    <div class="modal-overlay" id="management-modal-overlay">
+        <div class="modal management-modal">
+            <h3 id="management-title">Management</h3>
+            <div id="management-content" class="management-container"></div>
+            <button class="modal-close-button cancel" data-i18n="close">Close</button>
+        </div>
+    </div>
+
+    <!-- Tabs Modal -->
+    <div class="modal-overlay" id="tabs-modal-overlay">
+        <div class="modal" style="max-width:520px;width:90%;padding:1.5rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;">
+                <h3 style="margin:0;" data-i18n="active_tabs">Active Tabs</h3>
+                <button class="modal-close-button cancel" data-i18n="close" style="margin:0;padding:4px 14px;font-size:0.75rem;">Close</button>
+            </div>
+            <div style="display:flex;gap:0.5rem;margin-bottom:1rem;">
+                <button id="pos-tab-active-btn" class="tab-toggle-btn tab-toggle-active">⏳ <span data-i18n="active_orders">Active Orders</span></button>
+                <button id="pos-tab-history-btn" class="tab-toggle-btn">📜 <span data-i18n="order_history">Order History</span></button>
+            </div>
+            <div id="pos-panel-active">
+                <div id="active-tabs-list" style="max-height:420px;overflow-y:auto;text-align:left;margin-bottom:0.5rem;"></div>
+            </div>
+            <div id="pos-panel-history" style="display:none;">
+                <div id="pos-order-history-list" style="max-height:420px;overflow-y:auto;text-align:left;margin-bottom:0.5rem;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Park Tab Modal -->
+    <div class="modal-overlay" id="park-modal-overlay">
+        <div class="modal" style="max-width:400px;">
+            <h3 data-i18n="park_tab">Save to Tab</h3>
+            <label style="font-size:0.85rem;color:#888;" data-i18n="tab_label">Name / Table #</label>
+            <input id="park-name-input" type="text" placeholder="e.g. Table 4 or Fatima"
+                   style="margin:0.75rem 0;text-align:center;font-size:1.05rem;">
+            <button id="park-confirm-btn" data-i18n="save_tab">Save Tab</button>
+            <button class="modal-close-button cancel" data-i18n="cancel">Cancel</button>
+        </div>
+    </div>
+
+</body>
+</html>
