@@ -2,7 +2,7 @@
 nixPkgs = ["python313", "libusb1"]
 
 [phases.install]
-cmds = ["pip install -r requirements.txt"]
+cmds = ["pip3 install -r requirements.txt"]
 
 [start]
 cmd = "python app_server.py"
